@@ -51,29 +51,33 @@ const Auth = (() => {
     const view = document.getElementById(containerId) || document.getElementById('view-dashboard');
     if (!view) return;
     const card = document.createElement('div');
-    card.className = 'card';
-    card.style.cssText = 'max-width:420px;margin:40px auto;';
+    card.className = 'login-wrap';
     card.innerHTML = `
-      <h3 style="margin-bottom:12px;">Iniciar sesión</h3>
-      <div style="font-size:0.8125rem;color:var(--text-tertiary);margin-bottom:12px;">Usá el email y contraseña que te dio el admin. La sesión queda guardada en este navegador (cookies/localStorage) y se renueva automáticamente — no tenés que loguearte cada vez.</div>
-      <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="auth-email" placeholder="abogado@estudio.com" autocomplete="email"></div>
-      <div class="form-group"><label class="form-label">Contraseña</label><input type="password" class="form-input" id="auth-pass" placeholder="••••••" autocomplete="current-password"></div>
-      <label style="display:flex;align-items:center;gap:6px;margin:10px 0;font-size:0.8125rem;"><input type="checkbox" id="auth-remember" checked> Mantener sesión iniciada (30 días)</label>
-      <button class="btn btn--primary" id="auth-btn-login" style="width:100%;">Entrar</button>
-      <div id="auth-msg" style="margin-top:10px;font-size:0.8125rem;"></div>
-      <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-        <div style="font-size:0.8125rem; font-weight:600; margin-bottom:6px;">¿Probás el sistema?</div>
-        <div style="font-size:0.75rem; color:var(--text-tertiary); margin-bottom:8px;">Create tu cuenta demo (1 marca, vos ponés tu mail y clave, yo no te la doy). Después si querés más, me avisás y te lo amplío desde Admin.</div>
-        <button class="btn btn--secondary btn--sm" id="auth-btn-demo" style="width:100%;">✨ Crear cuenta demo (1 marca)</button>
-        <div id="auth-demo-form" style="display:none; margin-top:10px; padding:10px; background:var(--bg-main); border:1px solid var(--border); border-radius:6px;">
-          <div class="form-group"><label class="form-label">Tu email *</label><input class="form-input" id="auth-demo-email" placeholder="tu@mail.com"></div>
-          <div class="form-group"><label class="form-label">Tu contraseña *</label><input type="password" class="form-input" id="auth-demo-pass" placeholder="mín 6 caracteres"></div>
-          <div class="form-group"><label class="form-label">Nombre de tu estudio *</label><input class="form-input" id="auth-demo-estudio" placeholder="Estudio Demo"></div>
-          <button class="btn btn--primary btn--sm" id="auth-demo-submit" style="width:100%; margin-top:6px;">Crear mi demo</button>
-          <div id="auth-demo-msg" style="margin-top:8px; font-size:0.75rem;"></div>
+      <div class="card login-card">
+      <div class="login-eyebrow">Vigilancia de marcas · INPI</div>
+      <h3 class="login-title">Iniciar sesión</h3>
+      <p class="login-desc">Usá el email y la contraseña que te dio el administrador. La sesión queda guardada en este navegador y se renueva automáticamente.</p>
+      <div class="login-form">
+        <div class="form-group"><label class="form-label" for="auth-email">Email</label><input type="email" class="form-input" id="auth-email" placeholder="abogado@estudio.com" autocomplete="email"></div>
+        <div class="form-group"><label class="form-label" for="auth-pass">Contraseña</label><input type="password" class="form-input" id="auth-pass" placeholder="••••••" autocomplete="current-password"></div>
+        <label class="login-remember"><input type="checkbox" id="auth-remember" checked> Mantener sesión iniciada (30 días)</label>
+        <button class="btn btn--primary login-submit" id="auth-btn-login">Entrar</button>
+        <div class="login-msg" id="auth-msg" role="status" aria-live="polite"></div>
+      </div>
+      <div class="login-demo">
+        <h4>¿Probás el sistema?</h4>
+        <p>Creá tu cuenta demo para vigilar 1 marca con tu propio mail y clave. Si después querés ampliarla, lo hacemos desde Admin.</p>
+        <button class="btn btn--secondary login-submit" id="auth-btn-demo" aria-expanded="false">Crear cuenta demo (1 marca)</button>
+        <div class="login-demo-form" id="auth-demo-form">
+          <div class="form-group"><label class="form-label" for="auth-demo-email">Tu email *</label><input type="email" class="form-input" id="auth-demo-email" placeholder="tu@mail.com" autocomplete="email"></div>
+          <div class="form-group"><label class="form-label" for="auth-demo-pass">Tu contraseña *</label><input type="password" class="form-input" id="auth-demo-pass" placeholder="mín. 6 caracteres" autocomplete="new-password"></div>
+          <div class="form-group"><label class="form-label" for="auth-demo-estudio">Nombre de tu estudio *</label><input class="form-input" id="auth-demo-estudio" placeholder="Estudio Demo" autocomplete="organization"></div>
+          <button class="btn btn--primary login-submit" id="auth-demo-submit">Crear mi demo</button>
+          <div class="login-msg" id="auth-demo-msg" role="status" aria-live="polite"></div>
         </div>
       </div>
-      <div style="margin-top:12px;font-size:0.75rem;color:var(--text-tertiary);">¿Olvidaste tu clave? Pedile al admin que te la resetee.</div>
+      <div class="login-help">¿Olvidaste tu clave? Pedile al administrador que te la resetee.</div>
+      </div>
     `;
     view.innerHTML = '';
     view.appendChild(card);
@@ -91,7 +95,7 @@ const Auth = (() => {
     });
     document.getElementById('auth-btn-demo')?.addEventListener('click', () => {
       const f = document.getElementById('auth-demo-form');
-      if (f) f.style.display = f.style.display === 'none' ? 'block' : 'none';
+      if (f) { const open = f.classList.toggle('open'); document.getElementById('auth-btn-demo')?.setAttribute('aria-expanded', String(open)); }
     });
     document.getElementById('auth-demo-submit')?.addEventListener('click', async () => {
       const email = document.getElementById('auth-demo-email').value.trim();

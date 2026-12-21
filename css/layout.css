@@ -361,3 +361,42 @@
 .form-input:focus,.form-select:focus{box-shadow:0 0 0 3px rgba(var(--primary-rgb),.10)}
 .empty-state{min-height:180px}
 @media(max-width:768px){.main-header{padding-inline:14px}.content-area{padding:14px}.card--stat{min-height:96px}.stat-grid{gap:10px}.nav-item{min-height:44px}}
+
+/* ═══ Rediseño 2026-12 — sidebar tinta, jerarquía y responsive ═══ */
+.sidebar{
+  background:linear-gradient(180deg,var(--sidebar-bg-2),var(--sidebar-bg) 55%);
+  border-right:1px solid rgba(177,146,89,.28);
+  color:var(--sidebar-text);
+}
+.sidebar__brand{padding:22px 20px 18px;border-bottom:1px solid rgba(244,242,236,.10)}
+.sidebar__logo{
+  width:44px;height:44px;border-radius:10px;background:transparent;
+  border:1.5px solid var(--accent);color:#E3C98F;
+  font-size:1.25rem;box-shadow:inset 0 0 0 3px rgba(177,146,89,.14);
+}
+.sidebar__brand-name{color:var(--sidebar-text-strong);white-space:normal;line-height:1.25;font-size:1rem}
+.sidebar__brand-tagline{color:#9FB0C3;line-height:1.35;margin-top:2px}
+.sidebar__nav{padding:14px 12px;gap:3px;overflow-y:auto}
+.nav-item{color:var(--sidebar-text);border-radius:9px;padding:10px 12px;margin:0;width:100%;font-size:.86rem;min-height:42px}
+.nav-item:hover{background:rgba(244,242,236,.07);color:#fff;transform:none}
+.nav-item.active{background:rgba(177,146,89,.16);color:#F0DDA8;box-shadow:inset 3px 0 0 var(--accent);font-weight:650}
+.nav-item.active::before{display:none}
+.nav-item__icon{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex-shrink:0}
+.nav-item__icon svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item__badge{background:#B33A3A;color:#fff}
+.sidebar__footer{border-top:1px solid rgba(244,242,236,.10);color:#93A5BB;padding:16px 20px}
+.main-content{background:var(--bg-main)}
+.main-header{min-height:var(--header-height);padding:12px clamp(16px,2.4vw,30px)}
+.main-header__title{font-size:1.28rem;letter-spacing:-.01em}
+.main-header__subtitle{font-size:.79rem;color:var(--text-tertiary)}
+.content-area{margin:0 auto;width:100%}
+.hamburger{border:1px solid var(--border);border-radius:9px;background:var(--bg-surface);width:40px;height:40px;align-items:center;justify-content:center}
+.hamburger svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:200;background:var(--sidebar-bg);color:#fff;padding:10px 16px;border-radius:8px;transition:top .15s ease}
+.skip-link:focus{top:12px;color:#fff}
+@media(max-width:768px){
+  .sidebar{width:min(84vw,300px);box-shadow:18px 0 44px rgba(16,28,48,.28)}
+  .hamburger{display:inline-flex}
+  .main-header__subtitle{display:none}
+  #btn-tour .btn-label{display:none}
+}
