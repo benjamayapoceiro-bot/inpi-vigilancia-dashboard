@@ -13,7 +13,7 @@
   --primary-light: #9C4453;
   --primary-dark: #591722;
   --primary-rgb: 122, 35, 49;
-  --accent: #8C7126;        /* bronce, uso puntual */
+  --accent: #A8842F;        /* bronce, uso puntual */
   --accent-rgb: 140, 113, 38;
 
   /* Superficies — papel de registro, no negro SaaS */
@@ -32,7 +32,7 @@
   /* Texto — tinta marina, no gris-azulado de dashboard */
   --text-primary: #16233F;
   --text-secondary: #4B5768;
-  --text-tertiary: #7A8494;
+  --text-tertiary: #5C6879;
   --text-inverse: #F4F2EC;
 
   /* Semántica — apagados, de expediente, no neón */
@@ -85,7 +85,12 @@
   --sidebar-width: 264px;
   --sidebar-collapsed: 72px;
   --header-height: 64px;
-  --content-max: 1200px;
+  --content-max: 1240px;
+  --sidebar-bg: #101C30;
+  --sidebar-bg-2: #16263F;
+  --sidebar-text: #C7D0DE;
+  --sidebar-text-strong: #F4F2EC;
+  --focus-ring: 0 0 0 3px rgba(177, 146, 89, 0.35);
 }
 
 [data-theme="dark"] {

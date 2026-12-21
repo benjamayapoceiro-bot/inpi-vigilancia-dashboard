@@ -860,3 +860,49 @@
     background: var(--success-bg);
     color: var(--success);
 }
+/* ═══ Rediseño 2026-12 — componentes ═══ */
+.card{background:var(--bg-elevated)}
+.card:hover{box-shadow:var(--shadow-sm)}
+.card--stat{position:relative}
+.card--stat::before{height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));opacity:1}
+.card--stat .stat-value{font-family:var(--font-display);font-size:2.05rem}
+.btn{min-height:40px}
+.btn--primary{background:linear-gradient(180deg,var(--primary-light),var(--primary));color:#fff}
+.btn--primary:hover{background:var(--primary-dark)}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn--secondary{color:var(--text-primary)}
+.form-input,.form-select{min-height:42px;background:var(--bg-elevated);font-size:.875rem}
+.form-input:focus,.form-select:focus{border-color:var(--accent);box-shadow:var(--focus-ring);outline:none}
+.form-label{color:var(--text-secondary);font-size:.7rem}
+.data-table tbody tr:nth-child(even){background:rgba(22,35,63,.022)}
+.data-table tbody tr:hover{background:rgba(177,146,89,.08)}
+.data-table thead th{background:var(--bg-main);color:var(--text-secondary)}
+.badge{border-radius:999px;font-weight:650}
+.empty-state{border:1.5px dashed var(--border-light);border-radius:14px;background:var(--bg-surface);margin-top:16px}
+.empty-state__icon{font-size:2rem;opacity:.75}
+.kanban__column{background:var(--bg-main)}
+.kanban__card{border-left-color:var(--accent);border-radius:10px}
+.modal{border-radius:16px}
+.toast{border-radius:12px;border-left-width:4px}
+.banner{border-radius:12px;align-items:flex-start;line-height:1.5}
+.filter-bar .search-input{flex:1 1 240px}
+.search-input__icon svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;display:block}
+
+/* Login */
+.login-wrap{max-width:440px;margin:clamp(12px,5vh,56px) auto}
+.login-card{padding:34px 34px 28px;border-top:4px solid var(--accent);border-radius:16px;box-shadow:var(--shadow-lg)}
+.login-eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.login-title{font-size:1.65rem;margin-bottom:8px}
+.login-desc{font-size:.875rem;color:var(--text-secondary);line-height:1.55;margin-bottom:22px}
+.login-form{display:flex;flex-direction:column;gap:14px}
+.login-remember{display:flex;align-items:center;gap:8px;font-size:.84rem;color:var(--text-secondary);cursor:pointer}
+.login-remember input{width:17px;height:17px;accent-color:var(--primary)}
+.login-submit{width:100%;min-height:46px;font-size:.92rem}
+.login-msg{font-size:.84rem;min-height:1.2em}
+.login-demo{margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
+.login-demo h4{margin-bottom:6px}
+.login-demo p{font-size:.84rem;margin-bottom:12px}
+.login-demo-form{display:none;margin-top:14px;padding:16px;background:var(--bg-main);border:1px solid var(--border);border-radius:12px}
+.login-demo-form.open{display:flex;flex-direction:column;gap:12px}
+.login-help{margin-top:16px;font-size:.8rem;color:var(--text-tertiary);text-align:center}
+@media(max-width:520px){.login-card{padding:26px 20px 22px}}

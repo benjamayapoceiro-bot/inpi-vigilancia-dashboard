@@ -150,13 +150,13 @@ const App = (() => {
         const theme = saved || (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
         const btn = document.getElementById('dark-mode-toggle');
-        if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        if (btn) btn.textContent = theme === 'dark' ? '☀' : '◐';
         btn?.addEventListener('click', () => {
             const cur = document.documentElement.getAttribute('data-theme');
             const next = cur === 'dark' ? 'light' : 'dark';
             document.documentElement.setAttribute('data-theme', next);
             localStorage.setItem('theme', next);
-            btn.textContent = next === 'dark' ? '☀️' : '🌙';
+            btn.textContent = next === 'dark' ? '☀' : '◐';
         });
     }
     function initSupabase() {

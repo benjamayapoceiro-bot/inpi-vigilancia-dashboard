@@ -11,11 +11,11 @@
 window.APP_CONFIG = {
   // ── Datos del estudio ──────────────────────────────
   firm: {
-    name: "FONS LEGAL AND CORP",
+    name: "Fons Legal & Corp",
     tagline: "Vigilancia Inteligente de Marcas",
     logoUrl: null,              // URL del logo del estudio (null = usa icono default)
-    primaryColor: "#6C5CE7",    // Color principal de la marca
-    accentColor: "#00CEC9",     // Color de acento
+    primaryColor: "#7A2331",    // Color principal de la marca
+    accentColor: "#B19259",     // Color de acento
     contactEmail: "info@alphagestoria.com",
     contactPhone: "+54 11 1234-5678",
   },
